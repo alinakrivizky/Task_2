@@ -13,15 +13,14 @@ class TestCreateUser:
         user_data = GenerateUserData.generate_register_data()
 
         response = RegistrationPage.register(user_data.to_dict())
-        body = response.json()
-        user_cleanup.append(body.get("accessToken"))
+        user_cleanup.append(response.json().get("accessToken"))
 
         assert response.status_code == 200
-        assert body["success"] is True
-        assert body["user"]["email"] == user_data.email
-        assert body["user"]["name"] == user_data.name
-        assert "accessToken" in body
-        assert "refreshToken" in body
+        assert response.json()["success"] is True
+        assert response.json()["user"]["email"] == user_data.email
+        assert response.json()["user"]["name"] == user_data.name
+        assert "accessToken" in response.json()
+        assert "refreshToken" in response.json()
 
     @allure.title("Cannot create a user that is already registered")
     def test_create_already_registered_user(self, user_cleanup):

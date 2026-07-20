@@ -18,11 +18,10 @@ class TestCreateOrder:
 
         order_data = OrderData(ingredients=ingredient_ids)
         response = OrderPage.create_order(order_data.to_dict(), access_token=access_token)
-        body = response.json()
 
         assert response.status_code == 200
-        assert body["success"] is True
-        assert "number" in body["order"]
+        assert response.json()["success"] is True
+        assert "number" in response.json()["order"]
 
     @allure.title("Can create an order without authorization")
     def test_create_order_without_authorization(self, ingredient_ids):
@@ -32,11 +31,10 @@ class TestCreateOrder:
         order_data = OrderData(ingredients=ingredient_ids)
 
         response = OrderPage.create_order(order_data.to_dict())
-        body = response.json()
 
         assert response.status_code == 200
-        assert body["success"] is True
-        assert "number" in body["order"]
+        assert response.json()["success"] is True
+        assert "number" in response.json()["order"]
 
     @allure.title("Can create an order with ingredients")
     def test_create_order_with_ingredients(self, user_cleanup, ingredient_ids):
@@ -47,11 +45,10 @@ class TestCreateOrder:
 
         order_data = OrderData(ingredients=ingredient_ids)
         response = OrderPage.create_order(order_data.to_dict(), access_token=access_token)
-        body = response.json()
 
         assert response.status_code == 200
-        assert body["success"] is True
-        assert "name" in body
+        assert response.json()["success"] is True
+        assert "name" in response.json()
 
     @allure.title("Cannot create an order without ingredients")
     def test_create_order_without_ingredients(self):

@@ -20,12 +20,11 @@ class TestChangeUserData:
 
         new_value = GenerateFieldValue.generate_new_value(field)
         response = ProfilePage.update_user({field: new_value}, access_token=access_token)
-        body = response.json()
 
         assert response.status_code == 200
-        assert body["success"] is True
+        assert response.json()["success"] is True
         if field != "password":
-            assert body["user"][field] == new_value
+            assert response.json()["user"][field] == new_value
 
     @pytest.mark.parametrize("field", ["email", "name", "password"])
     @allure.title("Cannot change a field without authorization")

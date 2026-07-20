@@ -17,14 +17,13 @@ class TestLogin:
 
         login_data = LoginData(email=user_data.email, password=user_data.password)
         response = LoginPage.login(login_data.to_dict())
-        body = response.json()
 
         assert response.status_code == 200
-        assert body["success"] is True
-        assert body["user"]["email"] == user_data.email
-        assert body["user"]["name"] == user_data.name
-        assert "accessToken" in body
-        assert "refreshToken" in body
+        assert response.json()["success"] is True
+        assert response.json()["user"]["email"] == user_data.email
+        assert response.json()["user"]["name"] == user_data.name
+        assert "accessToken" in response.json()
+        assert "refreshToken" in response.json()
 
     @allure.title("Cannot log in with an incorrect login and password")
     def test_login_with_invalid_credentials(self):

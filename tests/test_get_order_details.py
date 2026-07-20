@@ -18,11 +18,10 @@ class TestGetUserOrders:
         OrderPage.create_order(OrderData(ingredients=ingredient_ids).to_dict(), access_token=access_token)
 
         response = OrderPage.get_orders(access_token=access_token)
-        body = response.json()
 
         assert response.status_code == 200
-        assert body["success"] is True
-        assert len(body["orders"]) >= 1
+        assert response.json()["success"] is True
+        assert len(response.json()["orders"]) >= 1
 
     @allure.title("Unauthorized user cannot get orders")
     def test_get_orders_without_authorization(self):
